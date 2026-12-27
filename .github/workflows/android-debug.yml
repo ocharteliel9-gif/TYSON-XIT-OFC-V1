@@ -23,15 +23,16 @@ jobs:
           java-version: 17
 
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
         with:
+          packages: platform-tools
           accept-android-sdk-licenses: true
           log-accepted-android-sdk-licenses: false
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Build APK
+      - name: Build Debug APK
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon --stacktrace
@@ -42,7 +43,7 @@ jobs:
           APK=$(find app/build/outputs/apk/debug -name "*.apk" -type f | head -n 1)
 
           if [ -z "$APK" ]; then
-            echo "APK no encontrado"
+            echo "ERROR: APK not found"
             exit 1
           fi
 
