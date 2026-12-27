@@ -21,60 +21,34 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-          cache: gradle
 
-      - name: Set up Android SDK
+      - name: Setup Android SDK
         uses: android-actions/setup-android@v3
         with:
           accept-android-sdk-licenses: true
-
-      - name: Install Android SDK components
-        run: |
-          sdkmanager --install "platform-tools"
-          sdkmanager --install "platforms;android-36"
-          sdkmanager --install "build-tools;36.0.0"
-          sdkmanager --licenses
-
-      - name: Ensure debug keystore exists
-        run: |
-          if [ ! -f debug.keystore ]; then
-            keytool -genkeypair \
-              -keystore debug.keystore \
-              -storepass android \
-              -alias androiddebugkey \
-              -keypass android \
-              -keyalg RSA \
-              -keysize 2048 \
-              -validity 10000 \
-              -dname "CN=Android Debug,O=Android,C=US"
-          fi
+          log-accepted-android-sdk-licenses: false
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Build Debug APK
+      - name: Build APK
         run: |
-          if [ -f gradlew ]; then
-            chmod +x gradlew
-            ./gradlew assembleDebug --no-daemon --stacktrace
-          else
-            gradle assembleDebug --no-daemon --stacktrace
-          fi
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
 
-      - name: Locate APK
+      - name: Prepare APK
         run: |
-          APK=$(find . -path "*/build/outputs/apk/debug/*.apk" \
-            -type f | head -n 1)
+          mkdir -p out
+          APK=$(find app/build/outputs/apk/debug -name "*.apk" -type f | head -n 1)
 
           if [ -z "$APK" ]; then
-            echo "ERROR: No se encontro el APK"
+            echo "APK no encontrado"
             exit 1
           fi
 
-          mkdir -p out
           cp "$APK" out/TYSON_XIT_OFC_V1.apk
 
-      - name: Upload APK Artifact
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: TYSON_XIT_OFC_V1
