@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Tyson Xit OFC</string>
+    <string name="overlay_notification_channel_name">Panel Flotante</string>
+    <string name="overlay_notification_channel_desc">Mantiene activos los botones flotantes de demostración de TYSON XIT OFC V1.</string>
+    <string name="overlay_notification_title">TYSON XIT OFC V1 · Activo</string>
+    <string name="overlay_notification_text">Overlay de demostración activo. Toca para abrir o detener.</string>
+    <string name="overlay_notification_stop">DETENER</string>
+    <string name="fgs_subtype_description">Displays user-configured floating demo overlay buttons on screen upon user activation.</string>
+    <string name="whatsapp_channel_url">https://whatsapp.com/channel/0029VbE8oRsIt5s5MrRCWu3r</string>
+</resources>

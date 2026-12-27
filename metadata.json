@@ -1,0 +1,6 @@
+{
+  "name": "Tyson Xit OFC",
+  "description": "Gaming panel with glassmorphic UI, local license gate, customizable floating overlay buttons, SFX selector, permissions hub, and settings.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
